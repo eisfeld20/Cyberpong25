@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyberpong 25 — 404</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" width="960" height="540"></canvas>
+    <div id="overlay">
+      <div id="menu" class="panel">
+        <h1>CYBERPONG 25</h1>
+        <div class="group">
+          <label>Modus</label>
+          <div class="row">
+            <button data-mode="classic" class="btn primary">Classic</button>
+            <button data-mode="arcade" class="btn">Arcade</button>
+          </div>
+        </div>
+        <div class="group">
+          <label>Gegner (CPU)</label>
+          <div class="row">
+            <button data-diff="easy" class="btn">Leicht</button>
+            <button data-diff="medium" class="btn primary">Mittel</button>
+            <button data-diff="hard" class="btn">Schwer</button>
+          </div>
+        </div>
+        <div class="group">
+          <label>Audio</label>
+          <div class="row">
+            <button id="toggle-music" class="btn">Musik: An</button>
+            <button id="toggle-sfx" class="btn">SFX: An</button>
+          </div>
+        </div>
+        <div class="group small">
+          <p>Steuerung: Links W/S • Rechts Pfeile • P Pause • R Neustart • Esc Menü</p>
+        </div>
+        <div class="group">
+          <button id="start" class="btn accent wide">Spiel Starten</button>
+        </div>
+      </div>
+
+      <div id="pause" class="panel hidden">
+        <h2>Pausiert</h2>
+        <div class="row">
+          <button id="resume" class="btn primary">Fortsetzen</button>
+          <button id="restart" class="btn">Neustart</button>
+          <button id="back-to-menu" class="btn">Menü</button>
+        </div>
+      </div>
+
+      <div id="goal" class="panel hidden">
+        <h2>Runde</h2>
+        <p id="serve-label">Serve: —</p>
+        <div class="countdown">
+          <span id="countdown">3</span>
+        </div>
+      </div>
+
+      <div id="hud" class="hud hidden">
+        <div class="score">
+          <span id="score-left">0</span>
+          <span>:</span>
+          <span id="score-right">0</span>
+        </div>
+        <div class="status">
+          <span id="mode-label">Classic</span>
+          <span id="diff-label">Mittel</span>
+          <span id="deuce-label" class="hint hidden">Deuce</span>
+          <span id="matchpoint-label" class="hint hidden">Matchball</span>
+        </div>
+        <div id="effects" class="effects hidden" aria-label="Aktive Effekte"></div>
+      </div>
+
+      <div id="gameover" class="panel hidden">
+        <h2>Spiel Ende</h2>
+        <p id="winner-label">Gewinner: —</p>
+        <div class="row">
+          <button id="go-restart" class="btn primary">Neustart</button>
+          <button id="go-menu" class="btn">Menü</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>
